@@ -95,6 +95,7 @@ pm.test("Response body contains 'success'", function () {
     pm.expect(pm.response.text()).to.include("success");
 });
 ```
+![image](https://github.com/Kirill-Simonovich/FD3-Simonovich/assets/78785666/b5855343-c0c9-4ea0-b6b9-d98b7dc8bca3)
 
 **Examples of Common Test Scripts**
 
