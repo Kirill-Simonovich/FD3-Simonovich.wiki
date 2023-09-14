@@ -122,3 +122,26 @@ Variables in Postman allow you to store and reuse data dynamically. They can be 
 
 **Dynamic data generation using variables:**
 Use variables for dynamic data in requests, such as authentication tokens or timestamps.
+
+# 9. Running Collections and Monitors
+
+**How to run collections:**
+1. Click the collection you want to run.
+2. Click the "Run" button.
+3. Select the environment to use.
+4. Postman will execute all requests in the collection.
+
+**Using Postman Monitors for automated testing:**
+- Postman Monitors allow you to schedule and automate collections' execution.
+- Create a Postman Monitor from a collection and set a schedule.
+
+# 10. Managing and Sharing Collections
+
+**Exporting and importing collections:**
+- Export collections as JSON files.
+- Import collections by uploading JSON files.
+- Share exported collection files with team members.
+
+**Sharing collections with team members:**
+- Collaborate with team members by sharing collections using Postman workspaces.
+- Collaborators can view, edit, and work together on collections.
