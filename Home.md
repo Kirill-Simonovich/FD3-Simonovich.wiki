@@ -1,0 +1,89 @@
+# 1. Introduction
+
+**What is Postman?**
+
+Postman is a popular API development and testing tool that simplifies the process of creating, managing, and running API tests. It offers a user-friendly interface for sending HTTP requests to APIs and validating their responses.
+
+**Why use Postman for API testing?**
+
+- User-friendly GUI for creating and managing tests.
+- Supports various request types (GET, POST, PUT, DELETE, etc.).
+- Enables scripting for complex tests and data manipulation.
+- Offers automated testing and monitoring capabilities.
+- Collaborative features for team-based testing.
+
+# 2. Prerequisites
+
+**Install Postman**
+
+1. Download and install Postman from the official website [Postman Downloads](https://www.postman.com/downloads/).
+2. Create a Postman account if needed.
+
+**Have access to the API you want to test**
+
+Ensure you have the following information:
+
+- API's base URL.
+- Authentication details.
+- Any required endpoints.
+
+# 3. Creating a Postman Environment
+
+**What is an environment in Postman?**
+
+An environment in Postman allows you to define variables that can be reused across multiple requests. This helps streamline your testing process and makes it easier to manage different environments (e.g., development, production).
+
+**How to create a new environment**
+
+1. Click on the "Manage Environments" icon in the top-right corner.
+2. Click "Add Environment."
+3. Provide a name for the environment and define variables as needed.
+
+# 4. Creating Postman Collections
+
+**What is a collection in Postman?**
+
+A collection is a group of related API requests. It helps you organize and execute multiple requests as a single unit.
+
+**How to create a new collection**
+
+1. Click on the "Collections" tab in the left sidebar.
+2. Click "New Collection."
+3. Provide a name and description for the collection.
+4. Choose an environment for the collection.
+
+# 5. Creating API Requests
+
+**What are API requests?**
+
+API requests are HTTP methods (e.g., GET, POST) used to interact with APIs. You can create requests for various purposes, such as retrieving data, updating resources, or sending data to the server.
+
+**How to create a new request**
+
+1. Click on the collection where you want to add a request.
+2. Click "Add Request."
+3. Provide a name for the request.
+4. Configure the request's URL, HTTP method, headers, and body as needed.
+
+# 6. Writing Test Scripts
+
+**Why write test scripts?**
+
+Test scripts in Postman allow you to automate the validation of API responses. You can write JavaScript-based scripts to check status codes, response data, and more.
+
+**How to write JavaScript-based tests in Postman**
+
+1. Go to the request you want to add tests to.
+2. Click the "Tests" tab.
+3. Write test scripts using JavaScript, e.g.:
+
+```javascript
+// Check if the response status code is 200
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+// Check if the response contains specific data
+pm.test("Response body contains 'success'", function () {
+    pm.expect(pm.response.text()).to.include("success");
+});
