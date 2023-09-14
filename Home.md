@@ -95,8 +95,7 @@ pm.test("Response body contains 'success'", function () {
     pm.expect(pm.response.text()).to.include("success");
 });
 ```
-![Альтернативный текст](https://voyager.postman.com/gif/ai-api-testing-postbot-postman.gif)
-
+![xxx](https://mail.google.com/mail/u/0?ui=2&ik=f4dcffa40b&attid=0.1&permmsgid=msg-f:1776358486385758251&th=18a6e4a1bec6102b&view=fimg&fur=ip&sz=s0-l75-ft&attbid=ANGjdJ-MF9W49EG-TanR7N6vpBlZNoo4TJ5LvVXFasM3XP5Q4hqWi4SvgWUXaShNvi5GuZskmbRRLEHqn_agZo4EMl97bWNtHULbDbQGhxacWjcSHHTA11uUujqfPXs&disp=emb&realattid=ii_lm8qz0vj0)
 **Examples of Common Test Scripts**
 
 - Checking status codes.
