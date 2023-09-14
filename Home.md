@@ -82,7 +82,7 @@ Test scripts in Postman allow you to automate the validation of API responses. Y
 pm.test("Status code is 200", function () {
     pm.response.to.have.status(200);
 });
-
+```
 // Check if the response contains specific data
 pm.test("Response body contains 'success'", function () {
     pm.expect(pm.response.text()).to.include("success");
