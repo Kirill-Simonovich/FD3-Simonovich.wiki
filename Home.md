@@ -88,7 +88,7 @@ pm.test("Response body contains 'success'", function () {
 });
 ```
 
-**Examples of Common Test Scripts
+**Examples of Common Test Scripts**
 
 - Checking status codes.
 - Validating JSON/XML response data.
@@ -99,12 +99,12 @@ pm.test("Response body contains 'success'", function () {
 1. Click the "Send" button in the request.
 2. The "Tests" tab will display the results.
 
-**Viewing Test Results
+**Viewing Test Results**
 
 - Test results are displayed as pass or fail.
 - Detailed information on test execution is provided.
 
-**Interpreting Test Results
+**Interpreting Test Results**
 
 - Green checkmarks indicate passed tests.
 - Red icons indicate failed tests.
