@@ -87,3 +87,38 @@ pm.test("Status code is 200", function () {
 pm.test("Response body contains 'success'", function () {
     pm.expect(pm.response.text()).to.include("success");
 });
+
+** Examples of Common Test Scripts
+
+- Checking status codes.
+- Validating JSON/XML response data.
+- Testing response times.
+
+# 7. Running Tests in Postman
+
+1. Click the "Send" button in the request.
+2. The "Tests" tab will display the results.
+
+** Viewing Test Results
+
+- Test results are displayed as pass or fail.
+- Detailed information on test execution is provided.
+
+** Interpreting Test Results
+
+- Green checkmarks indicate passed tests.
+- Red icons indicate failed tests.
+- Expand test results to view error messages.
+
+# 8. Using Variables
+
+**What are variables in Postman?**
+Variables in Postman allow you to store and reuse data dynamically. They can be used for various purposes, such as storing tokens, generating random data, or passing values between requests.
+
+**How to use environment and global variables:**
+- Access environment variables using `pm.environment.get("variable_name")`.
+- Access global variables using `pm.globals.get("variable_name")`.
+- Set variables using `pm.environment.set("variable_name", "value")` and `pm.globals.set("variable_name", "value")`.
+
+**Dynamic data generation using variables:**
+Use variables for dynamic data in requests, such as authentication tokens or timestamps.
