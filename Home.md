@@ -52,6 +52,13 @@ A collection is a group of related API requests. It helps you organize and execu
 3. Provide a name and description for the collection.
 4. Choose an environment for the collection.
 
+**Import the Swagger Specification into Postman**
+
+1. Open Postman and go to the "Collections" tab in the left sidebar.
+2. Click the "Import" button to open the import dialog.
+3. Select the "Import From Link" option if your Swagger file is hosted online. If it's a local file, choose "Import From File."
+4. Provide the URL or upload the file, and Postman will import the Swagger specification.
+
 # 5. Creating API Requests
 
 **What are API requests?**
