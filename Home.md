@@ -131,7 +131,35 @@ pm.test("Response body contains 'success'", function () {
 - Destructive Testing
 - Security, authorization and accessibility tests
 
-# 8. Running Tests in Postman
+
+# 8. Execution order of scripts
+
+**Why use execution order of scripts?**
+In Postman, the execution order of scripts is crucial for controlling when and how scripts run in relation to API requests. Understanding the execution order is essential for correctly setting up and managing pre-request scripts, test scripts, and other scripts associated with your requests. The execution order in Postman follows a specific sequence:
+
+1. *Pre-request Scripts:* Pre-request scripts are executed before the associated request is sent to the API server. These scripts are often used to set up variables, headers, or other data needed for the request. Pre-request scripts are useful for dynamic data generation.
+2. *Request Sending:* After the pre-request script execution, the actual request is sent to the API server.
+3. *Tests:* After receiving a response from the server, Postman executes the test scripts associated with the request. Test scripts are used to validate the response data and perform various checks. The order of execution for multiple test scripts within a request is sequential, from top to bottom.
+
+It's important to note that the execution order applies to each individual request in a collection, folder, or environment, and it can be influenced by various factors, such as the presence of collection-level or folder-level scripts, as well as global variables and environment variables.
+
+**How to create an execution order in Postman:**
+1. *Pre-request Scripts:* To create a pre-request script for a request, follow these steps:
+- Open the request in Postman.
+- In the request tab, click on the "Pre-request Script" tab.
+- Write your pre-request script using JavaScript.
+- Save the changes.
+2. *Test Scripts:* To create test scripts for a request, follow these steps:
+- Open the request in Postman.
+- In the request tab, click on the "Tests" tab.
+- Write your test scripts using JavaScript. You can validate the response, extract data, and perform various checks.
+- Save the changes.
+3. *Execution Order in Collections and Folders:* If you have multiple requests within a collection or folder, Postman executes them in the order they appear, from top to bottom. This order can be adjusted by simply dragging and dropping requests to rearrange them.
+4. *Collection and Folder-Level Scripts:* Collections and folders can also have pre-request scripts and test scripts. These scripts apply to all the requests within the collection or folder and are executed in the specified order:
+- Collection-level scripts are found in the "Pre-request Script" and "Tests" tabs at the collection level.
+- Folder-level scripts are found in the "Pre-request Script" and "Tests" tabs when you select a folder.
+
+# 9. Running Tests in Postman
 
 1. Click the "Send" button in the request.
 2. The "Tests" tab will display the results.
@@ -147,7 +175,7 @@ pm.test("Response body contains 'success'", function () {
 - Red icons indicate failed tests.
 - Expand test results to view error messages.
 
-# 9. Using Variables
+# 10. Using Variables
 
 **What are variables in Postman?**
 Variables in Postman allow you to store and reuse data dynamically. They can be used for various purposes, such as storing tokens, generating random data, or passing values between requests.
@@ -160,7 +188,7 @@ Variables in Postman allow you to store and reuse data dynamically. They can be 
 **Dynamic data generation using variables:**
 Use variables for dynamic data in requests, such as authentication tokens or timestamps.
 
-# 10. Running Collections and Monitors
+# 11. Running Collections and Monitors
 
 **How to run collections:**
 1. Click the collection you want to run.
@@ -172,7 +200,7 @@ Use variables for dynamic data in requests, such as authentication tokens or tim
 - Postman Monitors allow you to schedule and automate collections' execution.
 - Create a Postman Monitor from a collection and set a schedule.
 
-# 11. Managing and Sharing Collections
+# 12. Managing and Sharing Collections
 
 **Exporting and importing collections:**
 - Export collections as JSON files.
