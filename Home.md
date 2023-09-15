@@ -60,7 +60,13 @@ A collection is a group of related API requests. It helps you organize and execu
 4. Select the "Import From Link" option if your Swagger file is hosted online. If it's a local file, choose "Import From File."
 5. Provide the URL or upload the file, and Postman will import the Swagger specification.
 
-# 5. Creating API Requests
+# 5. Creating Postman Folder
+
+**What is a folder in Postman?**
+
+In Postman, a folder is a way to organize and group your API requests and collections. Folders help you structure your workspace and make it easier to manage and execute related requests together. They are particularly useful when you have a large number of requests or when you want to group requests by functionality or purpose.
+
+# 6. Creating API Requests
 
 **What are API requests?**
 
@@ -73,7 +79,7 @@ API requests are HTTP methods (e.g., GET, POST) used to interact with APIs. You 
 3. Provide a name for the request.
 4. Configure the request's URL, HTTP method, headers, and body as needed.
 
-# 6. Writing Test Scripts
+# 7. Writing Test Scripts
 
 **Why write test scripts?**
 
@@ -106,7 +112,7 @@ pm.test("Response body contains 'success'", function () {
 - Destructive Testing
 - Security, authorization and accessibility tests
 
-# 7. Running Tests in Postman
+# 8. Running Tests in Postman
 
 1. Click the "Send" button in the request.
 2. The "Tests" tab will display the results.
@@ -122,7 +128,7 @@ pm.test("Response body contains 'success'", function () {
 - Red icons indicate failed tests.
 - Expand test results to view error messages.
 
-# 8. Using Variables
+# 9. Using Variables
 
 **What are variables in Postman?**
 Variables in Postman allow you to store and reuse data dynamically. They can be used for various purposes, such as storing tokens, generating random data, or passing values between requests.
@@ -135,7 +141,7 @@ Variables in Postman allow you to store and reuse data dynamically. They can be 
 **Dynamic data generation using variables:**
 Use variables for dynamic data in requests, such as authentication tokens or timestamps.
 
-# 9. Running Collections and Monitors
+# 10. Running Collections and Monitors
 
 **How to run collections:**
 1. Click the collection you want to run.
@@ -147,7 +153,7 @@ Use variables for dynamic data in requests, such as authentication tokens or tim
 - Postman Monitors allow you to schedule and automate collections' execution.
 - Create a Postman Monitor from a collection and set a schedule.
 
-# 10. Managing and Sharing Collections
+# 11. Managing and Sharing Collections
 
 **Exporting and importing collections:**
 - Export collections as JSON files.
