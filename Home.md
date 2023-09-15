@@ -278,7 +278,8 @@ Using Docker Compose allows you to define and manage your testing environment wi
 - Customize the script based on your specific API testing needs and environment configuration.
 This script automates the process of running API tests, making it easier to maintain and execute them within a controlled Dockerized environment.
 
-# 15. MockServer is a tool for mocking external services, allowing you to simulate their behavior during development and testing. Here are short instructions on how to use MockServer:
+# 15. MockServer
+MockServer is a tool for mocking external services, allowing you to simulate their behavior during development and testing. Here are short instructions on how to use MockServer:
 
 1. **Add to Docker Compose file:**
 ```yaml
