@@ -74,10 +74,6 @@ In Postman, a folder is a way to organize and group your API requests and collec
 4. *Organize and Configure:* You can rearrange the order of requests within the folder by dragging them. You can set up pre-request scripts, test scripts, and variables specific to the folder, which can be helpful for managing the requests inside it.
 5. *Save and Use:* Ensure you save your changes, and you can now use the folder to manage and run related requests as a group.
 
-1. Click on the "Collections" tab in the left sidebar.
-2. Click "New Collection."
-3. Provide a name and description for the collection.
-4. Choose an environment for the collection.
 # 6. Creating API Requests
 
 **What are API requests?**
