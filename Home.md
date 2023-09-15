@@ -316,10 +316,15 @@ Here's an example JSON configuration for a simple expectation:
 You can apply this expectation by sending a GET request to /api/resource on MockServer.
 
 **3. Submit Requests:**
+
 Send HTTP requests to MockServer as if it were the real external service you are mocking. Use tools like cURL, Postman, or your application to make requests to MockServer.
+
 **4. Verify Responses:**
+
 MockServer will respond based on your defined expectations. Ensure that the responses match the behavior you expect.
+
 **5. Inspect Requests and Responses:**
+
 MockServer provides logs and an admin interface where you can inspect incoming requests and outgoing responses. The admin interface typically runs on port 1080 by default.
 
 Access the admin interface in your web browser to view request logs and responses:
