@@ -120,7 +120,7 @@ pm.test("Response body contains 'success'", function () {
     pm.expect(pm.response.text()).to.include("success");
 });
 ```
-4. Using Postbot for generate test, e.g.:
+4. Use Postbot for generate test, e.g.:
 ![xxx](https://voyager.postman.com/gif/ai-api-testing-postbot-postman.gif)
 **Postman test types**
 
