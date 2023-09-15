@@ -260,7 +260,8 @@ After the tests are completed, you can view the test results in TestRail by logg
 Using Docker Compose allows you to define and manage your testing environment with ease. Ensure that your TestRail credentials and sensitive information are handled securely in your environment variables or using other secure methods.
 
 # 14. Bash Script for API Tests Execution
-This Bash script is designed to automate the execution of API tests. It leverages Docker and Newman to streamline the testing process.
+
+**Why do you need a Bash script to run API tests?**This Bash script is designed to automate the execution of API tests. It leverages Docker and Newman to streamline the testing process.
 
 **Overview of Script Steps**
 1. Variable Initialization: Initialize the necessary environment variables for the script's execution.
