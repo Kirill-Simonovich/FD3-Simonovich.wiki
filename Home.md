@@ -264,11 +264,15 @@ Using Docker Compose allows you to define and manage your testing environment wi
 **Why do you need a Bash script to run API tests?** This Bash script is designed to automate the execution of API tests. It leverages Docker and Newman to streamline the testing process.
 
 **Overview of Script Steps**
+
 **1. Variable Initialization:** Initialize the necessary environment variables for the script's execution.
+
 **2. Resource Preparation**, e.g.:
 - Copy required configuration files for the API tests.
 - Set up the database by initializing and configuring PostgreSQL.
+
 **3. Service Preparation**: Launch and prepare the your-service and mockServer using Docker containers.
+
 **4. API Tests Execution**:
 - Run Newman within a Docker container to execute the API tests.
 - Display test results and indicate success or failure based on the exit code.
