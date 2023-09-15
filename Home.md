@@ -68,11 +68,11 @@ In Postman, a folder is a way to organize and group your API requests and collec
 
 **How to create a new folder**
 
-1. *Create or Open a Collection:* You need to have a collection where you want to create the folder. You can create a new collection or open an existing one.
-2. *Add a New Folder:* Inside the collection, click on the "New Folder" button. It typically looks like a folder icon or an option in the collection's menu. Give the folder a name that reflects its purpose or the type of requests it will contain.
-3. *Add Requests to the Folder:* Drag and drop existing requests from the collection or other folders into the new folder. You can also create new requests directly within the folder by clicking the "New Request" button and choosing to add it to the folder.
-4. *Organize and Configure:* You can rearrange the order of requests within the folder by dragging them. You can set up pre-request scripts, test scripts, and variables specific to the folder, which can be helpful for managing the requests inside it.
-5. *Save and Use:* Ensure you save your changes, and you can now use the folder to manage and run related requests as a group.
+1. You need to have a collection where you want to create the folder. You can create a new collection or open an existing one.
+2. Inside the collection, click on the "New Folder" button. It typically looks like a folder icon or an option in the collection's menu. Give the folder a name that reflects its purpose or the type of requests it will contain.
+3. Drag and drop existing requests from the collection or other folders into the new folder. You can also create new requests directly within the folder by clicking the "New Request" button and choosing to add it to the folder.
+4. You can rearrange the order of requests within the folder by dragging them. You can set up pre-request scripts, test scripts, and variables specific to the folder, which can be helpful for managing the requests inside it.
+5. Ensure you save your changes, and you can now use the folder to manage and run related requests as a group.
 
 # 6. Creating API Requests
 
@@ -126,25 +126,25 @@ pm.test("Response body contains 'success'", function () {
 **Why use execution order of scripts?**
 In Postman, the execution order of scripts is crucial for controlling when and how scripts run in relation to API requests. Understanding the execution order is essential for correctly setting up and managing pre-request scripts, test scripts, and other scripts associated with your requests. The execution order in Postman follows a specific sequence:
 
-1. *Pre-request Scripts:* Pre-request scripts are executed before the associated request is sent to the API server. These scripts are often used to set up variables, headers, or other data needed for the request. Pre-request scripts are useful for dynamic data generation.
-2. *Request Sending:* After the pre-request script execution, the actual request is sent to the API server.
-3. *Tests:* After receiving a response from the server, Postman executes the test scripts associated with the request. Test scripts are used to validate the response data and perform various checks. The order of execution for multiple test scripts within a request is sequential, from top to bottom.
+1. **Pre-request Scripts:** Pre-request scripts are executed before the associated request is sent to the API server. These scripts are often used to set up variables, headers, or other data needed for the request. Pre-request scripts are useful for dynamic data generation.
+2. **Request Sending:** After the pre-request script execution, the actual request is sent to the API server.
+3. **Tests:** After receiving a response from the server, Postman executes the test scripts associated with the request. Test scripts are used to validate the response data and perform various checks. The order of execution for multiple test scripts within a request is sequential, from top to bottom.
 
 It's important to note that the execution order applies to each individual request in a collection, folder, or environment, and it can be influenced by various factors, such as the presence of collection-level or folder-level scripts, as well as global variables and environment variables.
 
 **How to create an execution order in Postman:**
-1. *Pre-request Scripts:* To create a pre-request script for a request, follow these steps:
+1. To create a *pre-request script* for a request, follow these steps:
 - Open the request in Postman.
 - In the request tab, click on the "Pre-request Script" tab.
 - Write your pre-request script using JavaScript.
 - Save the changes.
-2. *Test Scripts:* To create test scripts for a request, follow these steps:
+2. To create *test scripts* for a request, follow these steps:
 - Open the request in Postman.
 - In the request tab, click on the "Tests" tab.
 - Write your test scripts using JavaScript. You can validate the response, extract data, and perform various checks.
 - Save the changes.
-3. *Execution Order in Collections and Folders:* If you have multiple requests within a collection or folder, Postman executes them in the order they appear, from top to bottom. This order can be adjusted by simply dragging and dropping requests to rearrange them.
-4. *Collection and Folder-Level Scripts:* Collections and folders can also have pre-request scripts and test scripts. These scripts apply to all the requests within the collection or folder and are executed in the specified order:
+3. If you have multiple requests within a collection or folder, Postman executes them in the order they appear, from top to bottom. This order can be adjusted by simply dragging and dropping requests to rearrange them.
+4. *Collections and folders* can also have pre-request scripts and test scripts. These scripts apply to all the requests within the collection or folder and are executed in the specified order:
 - Collection-level scripts are found in the "Pre-request Script" and "Tests" tabs at the collection level.
 - Folder-level scripts are found in the "Pre-request Script" and "Tests" tabs when you select a folder.
 
