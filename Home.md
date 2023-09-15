@@ -68,23 +68,26 @@ In Postman, a folder is a way to organize and group your API requests and collec
 
 **How to create a new folder**
 
-1. *Open Postman*: Launch the Postman application or open it in your web browser.
+1. *Open Postman:* Launch the Postman application or open it in your web browser.
 
-2. Create or Open a Collection: You need to have a collection where you want to create the folder. You can create a new collection or open an existing one.
+2. *Create or Open a Collection:* You need to have a collection where you want to create the folder. You can create a new collection or open an existing one.
 
-3. Add a New Folder:
+3. *Add a New Folder:*
 
 -  Inside the collection, click on the "New Folder" button. It typically looks like a folder icon or an option in the collection's menu.
 - Give the folder a name that reflects its purpose or the type of requests it will contain.
-4. Add Requests to the Folder:
+
+4. *Add Requests to the Folder:*
 
 - Drag and drop existing requests from the collection or other folders into the new folder.
 - You can also create new requests directly within the folder by clicking the "New Request" button and choosing to add it to the folder.
-5. Organize and Configure:
+
+5. *Organize and Configure:*
 
 - You can rearrange the order of requests within the folder by dragging them.
 - You can set up pre-request scripts, test scripts, and variables specific to the folder, which can be helpful for managing the requests inside it.
-6. Save and Use: Ensure you save your changes, and you can now use the folder to manage and run related requests as a group.
+
+6. *Save and Use:* Ensure you save your changes, and you can now use the folder to manage and run related requests as a group.
 
 1. Click on the "Collections" tab in the left sidebar.
 2. Click "New Collection."
