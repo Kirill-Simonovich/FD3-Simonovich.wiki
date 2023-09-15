@@ -97,12 +97,14 @@ pm.test("Response body contains 'success'", function () {
 ```
 4. Using Postbot for generate test, e.g.:
 ![xxx](https://voyager.postman.com/gif/ai-api-testing-postbot-postman.gif)
-**Examples of Common Test Scripts**
-<img width="782" alt="image" src="https://github.com/Kirill-Simonovich/FD3-Simonovich/assets/78785666/2d0cc7cc-3c79-4229-a6f7-b2a870f28c13">
+**Postman test types**
 
-- Checking status codes.
-- Validating JSON/XML response data.
-- Testing response times.
+- Major Positive Tests (Passing Successful Default Scenario)
+- Extended positive testing with additional parameters
+- Negative testing with valid inputs
+- Negative testing with invalid inputs
+- Destructive Testing
+- Security, authorization and accessibility tests
 
 # 7. Running Tests in Postman
 
