@@ -68,7 +68,7 @@ In Postman, a folder is a way to organize and group your API requests and collec
 
 **How to create a new folder**
 
-1. Open Postman: Launch the Postman application or open it in your web browser.
+1. *Open Postman*: Launch the Postman application or open it in your web browser.
 
 2. Create or Open a Collection: You need to have a collection where you want to create the folder. You can create a new collection or open an existing one.
 
