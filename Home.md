@@ -134,12 +134,10 @@ It's important to note that the execution order applies to each individual reque
 
 **How to create an execution order in Postman:**
 1. To create a *pre-request script* for a request, follow these steps:
-- Open the request in Postman.
 - In the request tab, click on the "Pre-request Script" tab.
 - Write your pre-request script using JavaScript.
 - Save the changes.
 2. To create *test scripts* for a request, follow these steps:
-- Open the request in Postman.
 - In the request tab, click on the "Tests" tab.
 - Write your test scripts using JavaScript. You can validate the response, extract data, and perform various checks.
 - Save the changes.
