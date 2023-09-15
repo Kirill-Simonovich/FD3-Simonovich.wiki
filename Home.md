@@ -168,7 +168,7 @@ Variables in Postman allow you to store and reuse data dynamically. They can be 
 
 **How to use variables:**
 - Access environment variables using `pm.environment.get("variable_name")`.
-- In your requests or scripts, reference variables using double curly braces, e.g., {{variable_name}}.
+- In your requests or scripts, reference variables using double curly braces, e.g., `{{variable_name}}`.
 - Set variables using `pm.environment.set("variable_name", "value")` and `pm.globals.set("variable_name", "value")`.
 
 **Dynamic data generation using variables:**
