@@ -196,3 +196,14 @@ Use variables for dynamic data in requests, such as authentication tokens or tim
 **Sharing collections with team members:**
 - Collaborate with team members by sharing collections using Postman workspaces.
 - Collaborators can view, edit, and work together on collections.
+
+# 13. Newman-reporter-testrail
+
+##Install newman-reporter-testrail:##
+
+To use the newman-reporter-testrail reporter with Newman in a Docker container, you'll need to create a Docker image that includes both Newman and the newman-reporter-testrail package. Here are the steps to do that:
+```Dockerfile
+FROM postman/newman:5-alpine
+
+RUN npm install -g newman-reporter-testrail
+```
