@@ -278,3 +278,49 @@ Using Docker Compose allows you to define and manage your testing environment wi
 - Customize the script based on your specific API testing needs and environment configuration.
 This script automates the process of running API tests, making it easier to maintain and execute them within a controlled Dockerized environment.
 
+# 15. MockServer is a tool for mocking external services, allowing you to simulate their behavior during development and testing. Here are short instructions on how to use MockServer:
+
+1. **Add to Docker Compose file:**
+```yaml
+  mockServer:
+    image: mockserver/mockserver:mockserver-snapshot
+    container_name: mockServer
+    ports:
+      - 1080:1080
+    working_dir: /config
+    environment:
+      MOCKSERVER_WATCH_INITIALIZATION_JSON: "true"
+      MOCKSERVER_PROPERTY_FILE: "mockserver.properties"
+      MOCKSERVER_INITIALIZATION_JSON_PATH: "mockserver.initialization.json"
+    volumes:
+      - "./resources/mockserver/:/config/"
+```
+2. **Create Mock Expectations:**
+Define the behavior you want to mock by creating expectation configurations. You can use MockServer's API, JSON files, or YAML files to specify request patterns and responses.
+
+Here's an example JSON configuration for a simple expectation:
+```json
+{
+  "httpRequest": {
+    "method": "GET",
+    "path": "/api/resource"
+  },
+  "httpResponse": {
+    "statusCode": 200,
+    "body": "Hello, MockServer!"
+  }
+}
+```
+You can apply this expectation by sending a GET request to /api/resource on MockServer.
+3. **Submit Requests:**
+Send HTTP requests to MockServer as if it were the real external service you are mocking. Use tools like cURL, Postman, or your application to make requests to MockServer.
+4. **Verify Responses:**
+MockServer will respond based on your defined expectations. Ensure that the responses match the behavior you expect.
+5. **Inspect Requests and Responses:**
+MockServer provides logs and an admin interface where you can inspect incoming requests and outgoing responses. The admin interface typically runs on port 1080 by default.
+
+Access the admin interface in your web browser to view request logs and responses:
+```bash
+http://localhost:1080/mockserver/status
+```
+Setting up MockServer with Docker Compose allows you to easily mock external services for testing and development purposes. You can configure MockServer to simulate various scenarios and responses to thoroughly test your applications.
