@@ -199,7 +199,7 @@ Use variables for dynamic data in requests, such as authentication tokens or tim
 
 # 13. Newman-reporter-testrail
 
-##Install newman-reporter-testrail:##
+**1. Install newman-reporter-testrail:**
 
 To use the newman-reporter-testrail reporter with Newman in a Docker container, you'll need to create a Docker image that includes both Newman and the newman-reporter-testrail package. Here are the steps to do that:
 ```Dockerfile
@@ -207,3 +207,54 @@ FROM postman/newman:5-alpine
 
 RUN npm install -g newman-reporter-testrail
 ```
+
+**2. Build the Docker Image:**
+Open a terminal and navigate to the directory containing the Dockerfile. Run the following command to build the Docker image:
+
+```bash
+docker build -t newman-testrail .
+```
+Replace newman-testrail with your preferred image name if desired.
+
+**3. Create a Docker Compose File:**
+Create a docker-compose.yml file in your project directory. This file will define the services and containers needed for your testing environment.
+
+```yaml
+version: '3'
+services:
+  newman:
+    image: newman-testrail:latest
+    volumes:
+      - ./path/to/your/tests:/etc/newman
+    environment:
+      - NEWMAN_REPORTER_TESTRAIL_DOMAIN=your_testrail_domain
+      - NEWMAN_REPORTER_TESTRAIL_EMAIL=your_email
+      - NEWMAN_REPORTER_TESTRAIL_PASSWORD=your_api_key
+      - NEWMAN_REPORTER_TESTRAIL_SUITE=your_suite_id
+      - NEWMAN_REPORTER_TESTRAIL_PROJECT=your_project_id
+    command: >
+      run "/etc/newman/your_collection.json"  \
+        --environment "/etc/newman/your_collection_environment.json" \
+        --reporters cli,junit,testrail \
+        --reporter-junit-export="/etc/newman/reports/your_collection_newman_report.xml" \
+        --color on
+
+  # Add other services or containers as needed
+```
+Replace the placeholders with your specific values:
+
+- *./path/to/your/tests* should be replaced with the path to your Postman collection and other necessary files.
+- Update the **NEWMAN_REPORTER_TESTRAIL_...** environment variables with your TestRail configuration details.
+
+**4. Define Other Services (Optional):**
+You can add other services or containers to the docker-compose.yml file if your testing environment requires additional components, such as a database or a web server.
+**5. Run Docker Compose:**
+In your terminal, navigate to the directory containing the docker-compose.yml file and run the following command:
+```bash
+docker-compose up
+```
+This command will start the services defined in the Docker Compose file, including the Newman container, which will execute your Postman tests and report the results to TestRail.
+**6. View Test Results:**
+After the tests are completed, you can view the test results in TestRail by logging in to your TestRail instance.
+
+Using Docker Compose allows you to define and manage your testing environment with ease. Ensure that your TestRail credentials and sensitive information are handled securely in your environment variables or using other secure methods.
