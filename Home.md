@@ -120,7 +120,7 @@ pm.test("Response body contains 'success'", function () {
 - Security, authorization and accessibility tests
 
 
-# 8.Testing Principle in Postman with Request Dependency
+# 8. Testing Principle in Postman with Request Dependency
 
 1. **Sequential Execution:** Arrange your requests in folders so that creation requests come before verification requests. This ensures that data is created before it is checked.
 
