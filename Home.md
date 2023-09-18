@@ -120,7 +120,15 @@ pm.test("Response body contains 'success'", function () {
 - Security, authorization and accessibility tests
 
 
-# 8. Execution order of scripts
+# 8.Testing Principle in Postman with Request Dependency
+
+1. **Sequential Execution:** Arrange your requests in folders so that creation requests come before verification requests. This ensures that data is created before it is checked.
+
+2. **Data Flow:** Use Postman's folder structure to control the flow of data. Create data in one set of requests within a folder, and then verify or check that data in subsequent requests within the same or different folder.
+
+By organizing your requests in this manner, you ensure that data is created first and then validated, helping you perform effective end-to-end testing in Postman.
+
+# 9. Execution order of scripts
 
 **Why use execution order of scripts?**
 In Postman, the execution order of scripts is crucial for controlling when and how scripts run in relation to API requests. Understanding the execution order is essential for correctly setting up and managing pre-request scripts, test scripts, and other scripts associated with your requests. The execution order in Postman follows a specific sequence:
@@ -145,7 +153,26 @@ It's important to note that the execution order applies to each individual reque
 - Collection-level scripts are found in the "Pre-request Script" and "Tests" tabs at the collection level.
 - Folder-level scripts are found in the "Pre-request Script" and "Tests" tabs when you select a folder.
 
-# 9. Running Tests in Postman
+# 10. Using Variables
+
+**What are variables in Postman?**
+Variables in Postman allow you to store and reuse data dynamically. They can be used for various purposes, such as storing tokens, generating random data, or passing values between requests.
+
+**How to use variables:**
+- Access environment variables using `pm.environment.get("variable_name")`.
+- In your requests or scripts, reference variables using double curly braces, e.g., `{{variable_name}}`.
+- Set variables using `pm.environment.set("variable_name", "value")` and `pm.globals.set("variable_name", "value")`.
+
+**Dynamic data generation using variables:**
+Use variables for dynamic data in requests, such as authentication tokens or timestamps.
+
+# 11. Postman Console
+
+Using the Postman Console can greatly assist in debugging your API requests and ensuring that they work as expected. It's a valuable tool for inspecting request and response details, as well as for tracking the execution of scripts in your requests.
+
+![gif](https://global.discourse-cdn.com/getpostman/original/3X/2/a/2aa7ac2479370ce4e197d253a2b66501b3069f27.gif)
+
+# 12. Running Tests in Postman
 
 1. Click the "Send" button in the request.
 2. The "Tests" tab will display the results.
@@ -161,20 +188,7 @@ It's important to note that the execution order applies to each individual reque
 - Red icons indicate failed tests.
 - Expand test results to view error messages.
 
-# 10. Using Variables
-
-**What are variables in Postman?**
-Variables in Postman allow you to store and reuse data dynamically. They can be used for various purposes, such as storing tokens, generating random data, or passing values between requests.
-
-**How to use variables:**
-- Access environment variables using `pm.environment.get("variable_name")`.
-- In your requests or scripts, reference variables using double curly braces, e.g., `{{variable_name}}`.
-- Set variables using `pm.environment.set("variable_name", "value")` and `pm.globals.set("variable_name", "value")`.
-
-**Dynamic data generation using variables:**
-Use variables for dynamic data in requests, such as authentication tokens or timestamps.
-
-# 11. Running Collections and Monitors
+# 13. Running Collections and Monitors
 
 **How to run collections:**
 1. Click the collection you want to run.
@@ -186,7 +200,7 @@ Use variables for dynamic data in requests, such as authentication tokens or tim
 - Postman Monitors allow you to schedule and automate collections' execution.
 - Create a Postman Monitor from a collection and set a schedule.
 
-# 12. Managing and Sharing Collections
+# 14. Managing and Sharing Collections
 
 **Exporting and importing collections:**
 - Export collections as JSON files.
@@ -197,7 +211,7 @@ Use variables for dynamic data in requests, such as authentication tokens or tim
 - Collaborate with team members by sharing collections using Postman workspaces.
 - Collaborators can view, edit, and work together on collections.
 
-# 13. Newman-reporter-testrail
+# 15. Newman-reporter-testrail
 
 **1. Install newman-reporter-testrail:**
 
@@ -248,18 +262,20 @@ Replace the placeholders with your specific values:
 
 **4. Define Other Services (Optional):**
 You can add other services or containers to the docker-compose.yml file if your testing environment requires additional components, such as a database or a web server.
+
 **5. Run Docker Compose:**
 In your terminal, navigate to the directory containing the docker-compose.yml file and run the following command:
 ```bash
 docker-compose up
 ```
 This command will start the services defined in the Docker Compose file, including the Newman container, which will execute your Postman tests and report the results to TestRail.
+
 **6. View Test Results:**
 After the tests are completed, you can view the test results in TestRail by logging in to your TestRail instance.
 
 Using Docker Compose allows you to define and manage your testing environment with ease. Ensure that your TestRail credentials and sensitive information are handled securely in your environment variables or using other secure methods.
 
-# 14. Bash Script for API Tests Execution
+# 16. Bash Script for API Tests Execution
 
 **Why do you need a Bash script to run API tests?** This Bash script is designed to automate the execution of API tests. It leverages Docker and Newman to streamline the testing process.
 
@@ -282,7 +298,7 @@ Using Docker Compose allows you to define and manage your testing environment wi
 - Customize the script based on your specific API testing needs and environment configuration.
 This script automates the process of running API tests, making it easier to maintain and execute them within a controlled Dockerized environment.
 
-# 15. MockServer
+# 17. MockServer
 MockServer is a tool for mocking external services, allowing you to simulate their behavior during development and testing. Here are short instructions on how to use MockServer:
 
 **1. Add to Docker Compose file:**
@@ -336,3 +352,47 @@ Access the admin interface in your web browser to view request logs and response
 http://localhost:1080/mockserver/status
 ```
 Setting up MockServer with Docker Compose allows you to easily mock external services for testing and development purposes. You can configure MockServer to simulate various scenarios and responses to thoroughly test your applications.
+
+# 18. Best Practices for Unifying Postman Tests
+
+1. **Use Descriptive Collection and Folder Names:**
+   - Name your collections and folders to reflect the main functionality or scenario you are testing.
+   - Add descriptions to collections and folders to help other developers understand the purpose and context of the tests.
+
+2. **Standardize Variable Names:**
+   - Use clear variable names that describe their purpose. For example, use "UserId" instead of "Var1."
+   - Document variables and their values.
+
+3. **Utilize Environments:**
+   - Create environments for different scenarios or environments (e.g., testing, development, production).
+   - Use environment variables to store parameters such as URLs, tokens, and access keys.
+
+4. **Organize Your Requests:**
+   - Organize requests into logical folders and groups.
+   - Use comments to describe the purpose and expected results of requests.
+
+5. **Implement Assertions:**
+   - Add assertions to your requests to automatically verify expected outcomes.
+   - Use descriptive error messages in your assertions.
+
+6. **Document Test Scenarios:**
+   - Create documentation for your collection, describing test scenarios, parameters, and expected results.
+   - Use comments to explain complex or critical parts of your tests.
+
+7. **Automate Your Tests:**
+   - Use Postman's automation features, such as monitoring and CI/CD integrations, to regularly run and track your tests.
+
+8. **Follow the "DRY" Principle (Don't Repeat Yourself):**
+   - Avoid duplicating code in your tests. Create functions and scenarios that can be reused.
+
+9. **Regular Test Maintenance:**
+   - Periodically review and update your tests when there are changes in the application or API.
+
+10. **Collaborate and Document:**
+    - Collaborate with other team members and document the logic and functionality of your tests to ensure understanding.
+
+11. **Write Similar Tests:**
+    - Consider writing tests that cover similar scenarios or endpoints to build a cohesive understanding of your entire Postman test framework. This can help in maintaining consistency and comprehensibility across your test suite.
+
+Following these guidelines will help structure and maintain your automated tests in Postman, making them more organized and easier to manage, ultimately simplifying the testing of your application or API.
+
