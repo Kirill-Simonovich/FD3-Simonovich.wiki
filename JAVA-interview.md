@@ -1,4 +1,4 @@
-1. ** What is the algorithmic complexity of finding an element in a binary tree?:**
+1. **What is the algorithmic complexity of finding an element in a binary tree?:**
    - *Additional Question 1:* Can you explain the concept of average case versus worst-case time complexity for searching in a binary tree?
    - *Additional Question 2:* Can the algorithmic complexity change if the binary tree is balanced versus unbalanced?
 
